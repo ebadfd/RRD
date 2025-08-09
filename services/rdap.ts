@@ -1,16 +1,16 @@
-import { api } from '../utils/request';
+import { api } from "../utils/request";
+import { configService } from "./config";
 import type {
   RdapResponse,
   DomainInfo,
   RdapServiceResponse,
   RdapEvent,
-  RdapEntity
-} from '../types/rdap';
+  RdapEntity,
+} from "../types/rdap";
 
 class RdapService {
-  private readonly baseUrl = 'https://rdap.org/'
   private readonly headers = {
-    'accept': 'application/json, application/rdap+json',
+    accept: "application/json, application/rdap+json",
   };
 
   async queryDomain(domain: string): Promise<RdapServiceResponse> {
@@ -19,16 +19,20 @@ class RdapService {
         return {
           success: false,
           data: null,
-          error: 'Invalid domain format'
+          error: "Invalid domain format",
         };
       }
 
       console.log(`🔍 Querying RDAP for domain: ${domain}`);
 
-      const { data: rdapData } = await api.get<RdapResponse>(`${this.baseUrl}/domain/${domain}`, {
-        headers: this.headers,
-        timeout: 10000
-      });
+      const config = await configService.getConfig();
+      const { data: rdapData } = await api.get<RdapResponse>(
+        `${config.rdapBaseUrl}${config.domainPath}/${domain}`,
+        {
+          headers: this.headers,
+          timeout: 10000,
+        },
+      );
 
       const registrationDate = this.extractRegistrationDate(rdapData.events);
 
@@ -37,8 +41,8 @@ class RdapService {
         return {
           success: false,
           data: null,
-          error: 'Registration date not found in RDAP response',
-          rawData: rdapData
+          error: "Registration date not found in RDAP response",
+          rawData: rdapData,
         };
       }
 
@@ -47,36 +51,42 @@ class RdapService {
       return {
         success: true,
         data: domainInfo,
-        rawData: rdapData
+        rawData: rdapData,
       };
-
     } catch (error: any) {
       console.error(`❌ RDAP query failed for domain: ${domain}`, error);
 
       return {
         success: false,
         data: null,
-        error: error.message || 'RDAP query failed'
+        error: error.message || "RDAP query failed",
       };
     }
   }
 
   private extractRegistrationDate(events: RdapEvent[]): string | null {
-    const registrationEvent = events.find(event =>
-      event.eventAction === 'registration'
+    const registrationEvent = events.find(
+      (event) => event.eventAction === "registration",
     );
 
     return registrationEvent?.eventDate || null;
   }
 
-  private parseRdapResponse(rdapData: RdapResponse, registrationDate: string): DomainInfo {
-    const expirationEvent = rdapData.events.find(e => e.eventAction === 'expiration');
-    const lastChangedEvent = rdapData.events.find(e => e.eventAction === 'last changed');
+  private parseRdapResponse(
+    rdapData: RdapResponse,
+    registrationDate: string,
+  ): DomainInfo {
+    const expirationEvent = rdapData.events.find(
+      (e) => e.eventAction === "expiration",
+    );
+    const lastChangedEvent = rdapData.events.find(
+      (e) => e.eventAction === "last changed",
+    );
 
-    const nameservers = rdapData.nameservers?.map(ns => ns.ldhName) || [];
+    const nameservers = rdapData.nameservers?.map((ns) => ns.ldhName) || [];
 
-    const registrarEntity = rdapData.entities?.find(entity =>
-      entity.roles.includes('registrar')
+    const registrarEntity = rdapData.entities?.find((entity) =>
+      entity.roles.includes("registrar"),
     );
 
     const registrar = this.extractRegistrarName(registrarEntity);
@@ -91,7 +101,7 @@ class RdapService {
       nameservers,
       registrar,
       registrarId,
-      dnssecEnabled: rdapData.secureDNS?.delegationSigned || false
+      dnssecEnabled: rdapData.secureDNS?.delegationSigned || false,
     };
   }
 
@@ -99,7 +109,7 @@ class RdapService {
     if (!entity?.vcardArray) return null;
 
     const vcardData = entity.vcardArray[1];
-    const fnField = vcardData.find(field => field[0] === 'fn');
+    const fnField = vcardData.find((field) => field[0] === "fn");
 
     return fnField?.[3] || null;
   }
@@ -107,16 +117,17 @@ class RdapService {
   private extractRegistrarId(entity?: RdapEntity): string | null {
     if (!entity?.publicIds) return null;
 
-    const ianaId = entity.publicIds.find(id =>
-      id.type === 'IANA Registrar ID'
+    const ianaId = entity.publicIds.find(
+      (id) => id.type === "IANA Registrar ID",
     );
 
     return ianaId?.identifier || null;
   }
 
   private isValidDomain(domain: string): boolean {
-    if (!domain || typeof domain !== 'string') return false;
-    const domainRegex = /^[a-zA-Z0-9]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(\.[a-zA-Z0-9]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*$/;
+    if (!domain || typeof domain !== "string") return false;
+    const domainRegex =
+      /^[a-zA-Z0-9]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(\.[a-zA-Z0-9]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*$/;
 
     return domainRegex.test(domain) && domain.length <= 253;
   }
@@ -124,13 +135,17 @@ class RdapService {
   async getRawRdapData(domain: string): Promise<RdapResponse | null> {
     try {
       if (!this.isValidDomain(domain)) {
-        throw new Error('Invalid domain format');
+        throw new Error("Invalid domain format");
       }
 
-      const response = await api.get<RdapResponse>(`${this.baseUrl}/domain/${domain}`, {
-        headers: this.headers,
-        timeout: 10000
-      });
+      const config = await configService.getConfig();
+      const response = await api.get<RdapResponse>(
+        `${config.rdapBaseUrl}${config.domainPath}/${domain}`,
+        {
+          headers: this.headers,
+          timeout: 10000,
+        },
+      );
 
       return response.data;
     } catch (error) {

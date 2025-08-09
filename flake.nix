@@ -1,5 +1,5 @@
 {
-  description = "new-whois development env";
+  description = "RRD browser extension development env";
 
   inputs = {
     flake-utils.url = "github:numtide/flake-utils";
@@ -19,6 +19,7 @@
             pkgs.nodejs_22
             pkgs.nodePackages.typescript
             pkgs.pnpm_10
+            pkgs.prettier
             pkgs.nodePackages.typescript-language-server
           ];
         };

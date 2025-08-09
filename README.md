@@ -1,6 +1,6 @@
-# new-whois
+# RRD: (Recently Registered Domains)
 
-> A modern browser extension content script example built with Extension.js and TypeScript. Demonstrates how to create type-safe content scripts with clean, maintainable code.
+RRD is a browser extension that flags websites with recently registered domains, acting as an early warning system against phishing and malicious sites.
 
 ## Available Scripts
 

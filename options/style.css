@@ -32,171 +32,86 @@
   --highlight-border: #d36c6c;
 }
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+html {
+  font-size: 14px;
+  color: var(--foreground);
+  background-color: var(--background);
 }
 
-body {
-    width: 350px;
-    min-height: 400px;
-    background-color: var(--background) !important;
-    color: var(--foreground) !important;
-    font-size: 14px;
+.dark-grey {
+  background-color: var(--black);
+  color: var(--white);
 }
 
-.popup-container {
-    background-color: var(--black);
-    border: 1px solid var(--border);
-    height: 100vh;
+.hack h1 {
+  font-size: 1.5rem;
+  font-style: normal;
+  font-family:
+    Menlo,
+    Monaco,
+    Lucida Console,
+    Liberation Mono,
+    DejaVu Sans Mono,
+    Bitstream Vera Sans Mono,
+    Courier New,
+    monospace,
+    serif;
 }
 
-.popup-header {
-    background-color: var(--dark-grey);
-    border-bottom: 1px solid var(--border);
-    padding: 1em;
-    display: flex;
-    align-items: center;
+a {
+  cursor: pointer;
+  color: var(--light-blue);
+  text-decoration: none;
+  border-bottom: 1px solid var(--blue);
 }
-
-.icon {
-    width: 24px;
-    height: 24px;
-    margin-right: 0.5em;
-    filter: brightness(0.9);
-}
-
-.extension-name {
-    color: var(--white);
-    font-size: 1.2rem;
-    font-family: Menlo, Monaco, Lucida Console, Liberation Mono, DejaVu Sans Mono,
-        Bitstream Vera Sans Mono, Courier New, monospace, serif;
-    margin: 0;
-}
-
-.extension-name::after {
-    content: "|";
-    color: var(--light-blue);
-    -webkit-animation: cursor 1s infinite;
-    animation: cursor 1s infinite;
+a:hover {
+  background-color: var(--blue);
+  color: #fff;
 }
 
 @-webkit-keyframes cursor {
-    0% { opacity: 0; }
-    50% { opacity: 1; }
-    to { opacity: 0; }
+  0% {
+    opacity: 0;
+  }
+
+  50% {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
 }
 
 @keyframes cursor {
-    0% { opacity: 0; }
-    50% { opacity: 1; }
-    to { opacity: 0; }
+  0% {
+    opacity: 0;
+  }
+
+  50% {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
 }
 
-.popup-main {
-    padding: 1em;
+.container {
+  max-width: 50rem;
 }
 
-.info-section {
-    margin-bottom: 1.5em;
+.card {
+  margin-bottom: 20px;
+  padding: 0.4em;
 }
 
-.info-item {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 0.5em 0;
-    border-bottom: 1px solid var(--border);
+.btn-small {
+  padding: 0.3rem 0.6rem;
+  margin-right: 0.4rem;
 }
 
-.info-item:last-child {
-    border-bottom: none;
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
 }
-
-.label {
-    color: var(--cyan);
-    font-weight: bold;
-}
-
-.value {
-    color: var(--white);
-    font-weight: normal;
-}
-
-.status-active {
-    color: var(--black) !important;
-    background-color: var(--green);
-    padding: 0.2em 0.5em;
-    border-radius: 3px;
-    font-size: 0.8rem;
-    font-weight: bold;
-}
-
-.actions-section {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5em;
-}
-
-.action-btn {
-    padding: 0.8em 1em;
-    border: 1px solid var(--border);
-    background-color: var(--dark-grey);
-    color: var(--white);
-    cursor: pointer;
-    transition: all 0.2s ease;
-    font-family: Menlo, Monaco, Lucida Console, Liberation Mono, DejaVu Sans Mono,
-        Bitstream Vera Sans Mono, Courier New, monospace, serif;
-    font-size: 0.9rem;
-}
-
-.action-btn:hover {
-    background-color: var(--blue);
-    border-color: var(--light-blue);
-    color: var(--black);
-}
-
-.action-btn:active {
-    transform: translateY(1px);
-}
-
-.action-btn.primary {
-    border-color: var(--highlight-border);
-    background-color: var(--red);
-    color: var(--white);
-}
-
-.action-btn.primary:hover {
-    background-color: var(--light-red);
-    color: var(--black);
-}
-
-.action-btn.secondary {
-    border-color: var(--blue);
-    background-color: transparent;
-    color: var(--light-blue);
-}
-
-.action-btn.secondary:hover {
-    background-color: var(--blue);
-    color: var(--black);
-}
-
-/* Terminal-style scrollbar */
-::-webkit-scrollbar {
-    width: 8px;
-}
-
-::-webkit-scrollbar-track {
-    background: var(--black);
-}
-
-::-webkit-scrollbar-thumb {
-    background: var(--dark-grey);
-    border: 1px solid var(--border);
-}
-
-::-webkit-scrollbar-thumb:hover {
-    background: var(--blue);
-} 

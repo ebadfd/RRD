@@ -97,4 +97,4 @@ export interface RdapServiceError {
   message: string;
   code?: string;
   status?: number;
-} 
+}

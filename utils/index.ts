@@ -1,2 +1,2 @@
-export { getRootDomain, getCurrentRootDomain } from './domain'
-export { api } from './request' 
+export { getRootDomain, getCurrentRootDomain } from "./domain";
+export { api } from "./request";

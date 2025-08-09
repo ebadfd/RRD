@@ -1,43 +1,118 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RRD Options</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/hack/0.8.1/hack.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/hack/0.8.1/dark-grey.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>new-whois</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/hack/0.8.1/hack.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/hack/0.8.1/dark-grey.css">
-    <link rel="stylesheet" href="style.css">
-</head>
+  <body class="hack dark-grey">
+    <div class="container">
+      <header>
+        <h1>RRD Settings</h1>
+      </header>
 
-<body class="hack dark-grey">
-    <div class="popup-container">
-        <header class="popup-header">
-            <img src="../images/extension_48.png" alt="Extension Icon" class="icon">
-            <h1 class="extension-name">new-whois</h1>
-        </header>
-        <main class="popup-main">
-            <div class="info-section">
-                <div class="info-item">
-                    <span class="label">Version:</span>
-                    <span class="value">0.0.1</span>
-                </div>
-                <div class="info-item">
-                    <span class="label">Status:</span>
-                    <span class="value status-active">Active</span>
-                </div>
+      <main>
+        <div id="statusMessage"></div>
+
+        <form id="configForm" class="form">
+          <fieldset class="form-group">
+            <label for="dayThreshold">Day Threshold:</label>
+            <input
+              type="number"
+              id="dayThreshold"
+              name="dayThreshold"
+              min="1"
+              max="365"
+              placeholder="Enter days"
+              class="form-control"
+              required
+            />
+            <div class="help-block">
+              Show warning for domains registered within this many days.
             </div>
-            <div class="actions-section">
-                <button class="action-btn primary" id="toggleBtn">
-                    Settings
-                </button>
-                <button class="action-btn secondary" id="aboutBtn">
-                    About
-                </button>
+          </fieldset>
+
+          <fieldset class="form-group">
+            <label for="rdapBaseUrl">RDAP Base URL:</label>
+            <input
+              type="url"
+              id="rdapBaseUrl"
+              name="rdapBaseUrl"
+              class="form-control"
+              required
+            />
+            <div class="help-block">
+              Base URL for RDAP queries (should end with /).
             </div>
-        </main>
+          </fieldset>
+
+          <fieldset class="form-group">
+            <label for="domainPath">Domain Path:</label>
+            <input
+              type="text"
+              id="domainPath"
+              name="domainPath"
+              placeholder="e.g. domain/"
+              class="form-control"
+              required
+            />
+            <div class="help-block">
+              API endpoint path for domain queries (without leading /).
+            </div>
+          </fieldset>
+
+          <div class="form-actions">
+            <button
+              type="submit"
+              class="btn btn-primary btn-ghost btn-small"
+              id="saveBtn"
+            >
+              Save Configuration
+            </button>
+            <button
+              type="button"
+              class="btn btn-warning btn-ghost btn-small"
+              id="resetBtn"
+            >
+              Reset to Defaults
+            </button>
+            <button
+              type="button"
+              id="testBtn"
+              class="btn btn-default btn-ghost btn-small"
+            >
+              Test Configuration
+            </button>
+          </div>
+        </form>
+
+        <br />
+
+        <div class="info-section">
+          <h3>Current Settings Preview:</h3>
+          <div class="preview-content">
+            <div class="preview-item">
+              <span class="preview-label">Warning threshold:</span>
+              <span class="preview-value" id="previewDays">-</span>
+            </div>
+            <div class="preview-item">
+              <span class="preview-label">API endpoint:</span>
+              <span class="preview-value" id="previewUrl">-</span>
+            </div>
+          </div>
+        </div>
+      </main>
     </div>
-    <script src="options.js"></script>
-</body>
-
+    <script src="options.ts"></script>
+  </body>
 </html>

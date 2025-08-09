@@ -1,12 +1,12 @@
 {
   "private": true,
-  "name": "new-whois",
-  "description": "A modern browser extension content script example built with Extension.js and TypeScript. Demonstrates how to create type-safe content scripts with clean, maintainable code.",
+  "name": "RRD (Recently Registered Domains)",
+  "description": "RRD is a browser extension that flags websites with recently registered domains, acting as an early warning system against phishing and malicious sites.",
   "version": "0.0.1",
   "author": {
-    "name": "Your Name",
-    "email": "your@email.com",
-    "url": "https://yourwebsite.com"
+    "name": "ebadfd",
+    "email": "root@ebadfd.tech",
+    "url": "https://ebadfd.tech"
   },
   "license": "MIT",
   "devDependencies": {

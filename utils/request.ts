@@ -3,8 +3,8 @@ import axios, {
   type AxiosRequestConfig,
   type AxiosResponse,
   type AxiosError,
-  type InternalAxiosRequestConfig
-} from 'axios';
+  type InternalAxiosRequestConfig,
+} from "axios";
 
 export interface ApiResponse<T = any> {
   data: T;
@@ -24,16 +24,16 @@ export interface ApiError {
   details?: any;
 }
 
-type RequestInterceptor =
-  (config: InternalAxiosRequestConfig) =>
-    InternalAxiosRequestConfig | Promise<InternalAxiosRequestConfig>;
+type RequestInterceptor = (
+  config: InternalAxiosRequestConfig,
+) => InternalAxiosRequestConfig | Promise<InternalAxiosRequestConfig>;
 
 class RequestLibrary {
   private instance: AxiosInstance;
   private baseURL: string;
   private defaultTimeout: number = 10000;
 
-  constructor(baseURL: string = '', timeout?: number) {
+  constructor(baseURL: string = "", timeout?: number) {
     this.baseURL = baseURL;
     if (timeout) this.defaultTimeout = timeout;
 
@@ -41,7 +41,7 @@ class RequestLibrary {
       baseURL: this.baseURL,
       timeout: this.defaultTimeout,
       headers: {
-        'Content-Type': 'application/json',
+        "Content-Type": "application/json",
       },
     });
 
@@ -51,12 +51,12 @@ class RequestLibrary {
   private setupInterceptors(): void {
     this.instance.interceptors.request.use(
       this.requestInterceptor.bind(this),
-      this.requestErrorInterceptor.bind(this)
+      this.requestErrorInterceptor.bind(this),
     );
 
     this.instance.interceptors.response.use(
       undefined,
-      this.responseErrorInterceptor.bind(this)
+      this.responseErrorInterceptor.bind(this),
     );
   }
 
@@ -70,16 +70,19 @@ class RequestLibrary {
   };
 
   private requestErrorInterceptor = (error: AxiosError): Promise<never> => {
-    console.error('Request Error:', error);
+    console.error("Request Error:", error);
     return Promise.reject(error);
   };
 
-  private responseErrorInterceptor = async (error: AxiosError): Promise<never> => {
+  private responseErrorInterceptor = async (
+    error: AxiosError,
+  ): Promise<never> => {
     const { response, request } = error;
 
     if (response) {
       const apiError: ApiError = {
-        message: (response.data as any)?.message || error.message || 'Request failed',
+        message:
+          (response.data as any)?.message || error.message || "Request failed",
         status: response.status,
         code: (response.data as any)?.code,
         details: response.data,
@@ -89,22 +92,24 @@ class RequestLibrary {
       return Promise.reject(apiError);
     } else if (request) {
       const networkError: ApiError = {
-        message: 'Network error - please check your connection',
-        code: 'NETWORK_ERROR',
+        message: "Network error - please check your connection",
+        code: "NETWORK_ERROR",
       };
-      console.error('❌ Network Error:', networkError);
+      console.error("❌ Network Error:", networkError);
       return Promise.reject(networkError);
     } else {
       const unknownError: ApiError = {
-        message: error.message || 'An unknown error occurred',
-        code: 'UNKNOWN_ERROR',
+        message: error.message || "An unknown error occurred",
+        code: "UNKNOWN_ERROR",
       };
-      console.error('❌ Unknown Error:', unknownError);
+      console.error("❌ Unknown Error:", unknownError);
       return Promise.reject(unknownError);
     }
   };
 
-  private async request<T = any>(config: RequestConfig): Promise<ApiResponse<T>> {
+  private async request<T = any>(
+    config: RequestConfig,
+  ): Promise<ApiResponse<T>> {
     try {
       const response = await this.instance.request<T>(config);
 
@@ -121,13 +126,13 @@ class RequestLibrary {
 
   async get<T = any>(
     url: string,
-    config?: RequestConfig): Promise<ApiResponse<T>> {
-    return this.request<T>(
-      {
-        ...config,
-        method: 'GET',
-        url,
-      });
+    config?: RequestConfig,
+  ): Promise<ApiResponse<T>> {
+    return this.request<T>({
+      ...config,
+      method: "GET",
+      url,
+    });
   }
 }
 
@@ -137,9 +142,4 @@ export const api = {
   get: request.get.bind(request),
 };
 
-export type {
-  AxiosResponse,
-  AxiosError,
-  AxiosRequestConfig,
-  RequestLibrary,
-};
+export type { AxiosResponse, AxiosError, AxiosRequestConfig, RequestLibrary };

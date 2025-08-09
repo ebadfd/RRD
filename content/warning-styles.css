@@ -21,8 +21,16 @@
   justify-content: center !important;
   align-items: center !important;
   z-index: 999999 !important;
-  font-family: Menlo, Monaco, Lucida Console, Liberation Mono, DejaVu Sans Mono,
-    Bitstream Vera Sans Mono, Courier New, monospace, serif !important;
+  font-family:
+    Menlo,
+    Monaco,
+    Lucida Console,
+    Liberation Mono,
+    DejaVu Sans Mono,
+    Bitstream Vera Sans Mono,
+    Courier New,
+    monospace,
+    serif !important;
   border: 1px solid var(--border) !important;
 }
 
@@ -96,4 +104,4 @@
 #extension-phishing-warning .warning-btn-understand:hover {
   background-color: var(--red) !important;
   border-color: var(--red) !important;
-} 
+}

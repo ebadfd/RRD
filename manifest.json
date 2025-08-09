@@ -2,31 +2,26 @@
   "$schema": "https://json.schemastore.org/chrome-manifest.json",
   "manifest_version": 3,
   "version": "0.0.1",
-  "name": "new-whois",
-  "description": "A modern browser extension content script example built with Extension.js and TypeScript. Demonstrates how to create type-safe content scripts with clean, maintainable code.",
+  "name": "RRD (Recently Registered Domains)",
+  "description": "RRD is a browser extension that flags websites with recently registered domains, acting as an early warning system against phishing and malicious sites.",
   "icons": {
     "48": "images/extension_48.png"
   },
   "permissions": [
     "activeTab",
-    "scripting"
+    "scripting",
+    "storage"
   ],
   "host_permissions": [
     "<all_urls>"
   ],
-  "background": {
-    "chromium:service_worker": "background.ts",
-    "firefox:scripts": [
-      "background.ts"
-    ]
-  },
   "action": {
-    "default_popup": "options/options.html",
-    "default_title": "new-whois",
+    "default_title": "RRD (Recently Registered Domains)",
     "default_icon": {
       "48": "images/extension_48.png"
     }
   },
+  "options_page": "options/options.html",
   "web_accessible_resources": [
     {
       "resources": [
