@@ -1,0 +1,25 @@
+{
+  "private": true,
+  "name": "new-whois",
+  "description": "A modern browser extension content script example built with Extension.js and TypeScript. Demonstrates how to create type-safe content scripts with clean, maintainable code.",
+  "version": "0.0.1",
+  "author": {
+    "name": "Your Name",
+    "email": "your@email.com",
+    "url": "https://yourwebsite.com"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "extension": "^2.0.0-rc.38",
+    "typescript": "5.3.3"
+  },
+  "type": "module",
+  "scripts": {
+    "dev": "extension dev",
+    "start": "extension start",
+    "build": "extension build"
+  },
+  "dependencies": {
+    "axios": "^1.11.0"
+  }
+}

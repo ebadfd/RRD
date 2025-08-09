@@ -1,0 +1,99 @@
+/* Cozy Bear Color Scheme - Scoped to warning overlay only */
+#extension-phishing-warning {
+  /* CSS Variables */
+  --foreground: #eae3d9;
+  --background: #181b23;
+  --dark-grey: #2a2f3a;
+  --red: #d36c6c;
+  --light-red: #e88383;
+  --blue: #4d8dc4;
+  --light-blue: #73a8e6;
+  --border: #2a2f3a;
+
+  /* Overlay styles */
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  background-color: rgba(42, 47, 58, 0.3) !important;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  z-index: 999999 !important;
+  font-family: Menlo, Monaco, Lucida Console, Liberation Mono, DejaVu Sans Mono,
+    Bitstream Vera Sans Mono, Courier New, monospace, serif !important;
+  border: 1px solid var(--border) !important;
+}
+
+#extension-phishing-warning .warning-card {
+  border: 1px solid var(--border) !important;
+  max-width: 300px !important;
+  width: 90% !important;
+  background-color: var(--background) !important;
+}
+
+#extension-phishing-warning .warning-header {
+  color: var(--foreground) !important;
+  text-align: center !important;
+  background-color: var(--dark-grey) !important;
+  padding: 0.5rem 0 !important;
+  border-bottom: 1px solid var(--border) !important;
+  font-size: 0.8rem !important;
+  font-weight: 600 !important;
+  margin: 0 !important;
+}
+
+#extension-phishing-warning .warning-content {
+  padding: 12px !important;
+  color: var(--foreground) !important;
+}
+
+#extension-phishing-warning .warning-message {
+  font-size: 0.75rem !important;
+  line-height: 1.4 !important;
+  margin: 0 0 12px 0 !important;
+  color: var(--foreground) !important;
+}
+
+#extension-phishing-warning .warning-buttons {
+  display: flex !important;
+  gap: 8px !important;
+  justify-content: flex-end !important;
+  margin: 0 !important;
+}
+
+#extension-phishing-warning .warning-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer !important;
+  padding: 0.3rem 0.6rem !important;
+  font-size: 0.7rem !important;
+  user-select: none !important;
+  text-decoration: none !important;
+  margin: 0 !important;
+  transition: all 0.2s ease !important;
+}
+
+#extension-phishing-warning .warning-btn-learn {
+  color: var(--blue) !important;
+  background-color: transparent !important;
+  border: 1px solid var(--blue) !important;
+}
+
+#extension-phishing-warning .warning-btn-learn:hover {
+  border-color: var(--light-blue) !important;
+  color: var(--light-blue) !important;
+}
+
+#extension-phishing-warning .warning-btn-understand {
+  color: var(--background) !important;
+  background-color: var(--light-red) !important;
+  border: 1px solid var(--light-red) !important;
+}
+
+#extension-phishing-warning .warning-btn-understand:hover {
+  background-color: var(--red) !important;
+  border-color: var(--red) !important;
+} 
