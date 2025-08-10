@@ -1,9 +1,9 @@
 {
   "$schema": "https://json.schemastore.org/chrome-manifest.json",
   "manifest_version": 3,
-  "version": "0.0.1",
+  "version": "1.0.0",
   "name": "RRD (Recently Registered Domains)",
-  "description": "RRD is a browser extension that flags websites with recently registered domains, acting as an early warning system against phishing and malicious sites.",
+  "description": "Browser extension that flags recently registered domains to help detect phishing and malicious sites.",
   "icons": {
     "16": "images/icon16.png",
     "32": "images/icon32.png",

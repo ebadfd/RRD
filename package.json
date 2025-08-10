@@ -1,8 +1,8 @@
 {
   "private": true,
   "name": "RRD (Recently Registered Domains)",
-  "description": "RRD is a browser extension that flags websites with recently registered domains, acting as an early warning system against phishing and malicious sites.",
-  "version": "0.0.1",
+  "description": "Browser extension that flags recently registered domains to help detect phishing and malicious sites.",
+  "version": "1.0.0",
   "author": {
     "name": "ebadfd",
     "email": "root@ebadfd.tech",

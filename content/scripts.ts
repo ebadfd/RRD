@@ -120,7 +120,7 @@ async function createPhishingWarningUI(
     learnMoreBtn.textContent = "Learn More";
     learnMoreBtn.onclick = () => {
       window.open(
-        "https://www.consumer.ftc.gov/articles/how-recognize-and-avoid-phishing-scams",
+        "https://ebadfd.tech/blog/recently-registered-domains-phishing-protection",
         "_blank",
       );
     };
