@@ -1,4 +1,4 @@
-# <img src="public/logo.svg" alt="RRD Logo" height="32" /> RRD: (Recently Registered Domains)
+# <img src="public/logo.svg" alt="RRD Logo" height="60" /> RRD: (Recently Registered Domains)
 
 RRD is a browser extension that flags websites with recently registered domains, acting as an early warning system against phishing and malicious sites.
 
